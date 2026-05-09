@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green Valley Guest House – Mathura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #1a3a2a; --green-mid: #2e6649; --green-light: #4caf7d;
+      --gold: #c9a84c; --gold-light: #f0d080; --cream: #fdf6ec;
+      --text: #1c1c1c; --muted: #6b7b6e; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; justify-content: space-between; align-items: center; padding: 18px 48px; background: rgba(26,58,42,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,168,76,0.25); }
+    .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; letter-spacing: 1px; }
+    .nav-logo span { color: var(--white); font-size: 0.72rem; display: block; letter-spacing: 3px; font-family: 'Jost', sans-serif; font-weight: 300; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.83rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--green-dark); border: none; padding: 10px 22px; border-radius: 3px; font-family: 'Jost', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background .2s; }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    #hero { min-height: 100vh; background: linear-gradient(160deg, var(--green-dark) 0%, #0e2218 60%, #1a3a2a 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%234caf7d' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); animation: floatBg 20s linear infinite; }
+    @keyframes floatBg { from{background-position:0 0} to{background-position:60px 60px} }
+    .hero-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: 6px 20px; border-radius: 50px; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; animation: fadeUp .8s ease both; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5.5rem); color: var(--white); line-height: 1.12; margin-bottom: 12px; animation: fadeUp .8s ease .15s both; }
+    .hero-title em { color: var(--gold-light); font-style: italic; }
+    .hero-location { color: var(--green-light); font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; margin-bottom: 20px; animation: fadeUp .8s ease .25s both; }
+    .hero-tagline { color: rgba(255,255,255,0.65); font-size: 1.1rem; font-weight: 300; max-width: 520px; line-height: 1.7; margin-bottom: 44px; animation: fadeUp .8s ease .35s both; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeUp .8s ease .45s both; }
+    .btn-primary { background: var(--gold); color: var(--green-dark); padding: 14px 32px; border-radius: 4px; font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: background .2s, transform .2s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.4); color: var(--white); padding: 14px 32px; border-radius: 4px; font-weight: 500; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: border-color .2s, background .2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+    .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.35); font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hero-scroll::after { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent); animation: scrollPulse 2s ease infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    #features { background: var(--green-dark); padding: 48px 24px; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; max-width: 1120px; margin: 0 auto; }
+    .feat-item { text-align: center; padding: 28px 16px; border-right: 1px solid rgba(255,255,255,0.07); }
+    .feat-item:last-child { border-right: none; }
+    .feat-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .feat-name { color: var(--gold-light); font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
+    .feat-sub { color: rgba(255,255,255,0.4); font-size: 0.75rem; }
+
+    section { padding: 96px 24px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .section-label { color: var(--green-mid); font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--green-dark); line-height: 1.2; margin-bottom: 16px; }
+    .section-title em { color: var(--green-light); font-style: italic; }
+    .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+
+    /* GALLERY */
+    #gallery { background: var(--cream); padding: 80px 24px; }
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+    .gallery-header .section-desc { margin: 0 auto; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1120px; margin: 0 auto; }
+    .gallery-item { overflow: hidden; border-radius: 8px; cursor: pointer; position: relative; }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; transition: transform .4s ease; display: block; }
+    .gallery-item.tall img { height: 452px; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,58,42,0.75) 0%, transparent 55%); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 16px; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .overlay-label { color: var(--gold-light); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+    /* LIGHTBOX */
+    #lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.93); align-items: center; justify-content: center; }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: 6px; }
+    #lb-close { position: absolute; top: 20px; right: 28px; color: white; font-size: 2rem; cursor: pointer; line-height: 1; z-index: 1; }
+
+    /* ABOUT */
+    #about { background: #f0f7f3; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-card { background: var(--green-dark); border-radius: 8px; padding: 48px 36px; color: var(--white); position: relative; overflow: hidden; }
+    .about-card::before { content: '🌿'; font-size: 7rem; position: absolute; right: -20px; bottom: -20px; opacity: .08; line-height: 1; }
+    .about-card-stat { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); line-height: 1; }
+    .about-card-label { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; margin-bottom: 32px; }
+    .about-card-quote { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.8); font-style: italic; border-left: 3px solid var(--gold); padding-left: 18px; }
+    .about-text .section-desc { margin-bottom: 28px; }
+    .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+    .highlight-row { display: flex; align-items: flex-start; gap: 14px; }
+    .highlight-dot { width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+    .highlight-text strong { color: var(--green-dark); display: block; font-size: 0.95rem; }
+    .highlight-text span { color: var(--muted); font-size: 0.85rem; }
+
+    /* AMENITIES */
+    #amenities { background: var(--cream); }
+    .amenities-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .amenity-card { background: var(--white); border-radius: 10px; padding: 36px 28px; border: 1px solid rgba(46,102,73,0.1); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .amenity-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(26,58,42,0.1); border-color: var(--green-light); }
+    .amenity-icon { font-size: 2.2rem; margin-bottom: 18px; }
+    .amenity-name { font-weight: 700; font-size: 1rem; color: var(--green-dark); margin-bottom: 8px; }
+    .amenity-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.65; }
+
+    /* ROOMS */
+    #rooms { background: #f0f7f3; }
+    .rooms-header { text-align: center; margin-bottom: 56px; }
+    .rooms-header .section-desc { margin: 0 auto; }
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .room-card { background: var(--white); border-radius: 10px; overflow: hidden; border: 1px solid rgba(46,102,73,0.08); transition: transform .25s, box-shadow .25s; }
+    .room-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(26,58,42,0.12); }
+    .room-img { height: 220px; overflow: hidden; }
+    .room-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .room-card:hover .room-img img { transform: scale(1.06); }
+    .room-body { padding: 28px; }
+    .room-type { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--green-mid); font-weight: 600; margin-bottom: 8px; }
+    .room-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 10px; }
+    .room-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+    .room-perks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .perk { background: #f0f7f3; color: var(--green-mid); font-size: 0.76rem; padding: 4px 12px; border-radius: 50px; font-weight: 500; }
+    .room-footer { display: flex; justify-content: space-between; align-items: center; }
+    .room-price { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); }
+    .room-price span { font-family: 'Jost', sans-serif; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+    /* OWNER */
+    #owner { background: var(--green-dark); }
+    .owner-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
+    .owner-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .owner-photo { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; border: 4px solid var(--gold); margin-bottom: 24px; }
+    .owner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .owner-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 4px; }
+    .owner-role { color: var(--gold); font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; margin-bottom: 20px; }
+    .owner-contacts { display: flex; flex-direction: column; gap: 12px; }
+    .contact-row { display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,0.75); font-size: 0.93rem; }
+    .contact-icon { font-size: 1.1rem; }
+    .contact-row a { color: var(--gold-light); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+    .owner-text .section-label { color: var(--green-light); }
+    .owner-text .section-title { color: var(--white); }
+    .owner-text .section-title em { color: var(--gold-light); }
+    .owner-text p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.9; margin-bottom: 24px; }
+    .owner-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .owner-badge { border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; letter-spacing: 1px; }
+
+    /* LOCATION */
+    #location { background: #f0f7f3; }
+    .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .map-frame { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(26,58,42,0.15); border: 1px solid rgba(46,102,73,0.15); }
+    .map-frame iframe { width: 100%; height: 400px; border: none; display: block; }
+    .location-info { padding-top: 16px; }
+    .location-info .section-desc { margin-bottom: 32px; }
+    .loc-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .loc-icon { font-size: 1.4rem; margin-top: 2px; }
+    .loc-text strong { color: var(--green-dark); display: block; font-size: 0.95rem; margin-bottom: 2px; }
+    .loc-text span { color: var(--muted); font-size: 0.87rem; }
+    .map-cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--green-mid); color: var(--white); padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; transition: background .2s; margin-top: 8px; }
+    .map-cta-btn:hover { background: var(--green-dark); }
+
+    /* CONTACT */
+    #contact { background: var(--cream); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact-form { background: var(--white); border-radius: 12px; padding: 44px 40px; box-shadow: 0 8px 32px rgba(26,58,42,0.07); }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 16px; border: 1.5px solid rgba(46,102,73,0.2); border-radius: 6px; background: var(--cream); font-family: 'Jost', sans-serif; font-size: 0.95rem; color: var(--text); transition: border-color .2s, box-shadow .2s; outline: none; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(46,102,73,0.1); }
+    .form-group textarea { resize: vertical; height: 100px; }
+    .form-submit { width: 100%; padding: 14px; background: var(--green-mid); color: var(--white); border: none; border-radius: 6px; font-family: 'Jost', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 1px; cursor: pointer; transition: background .2s; }
+    .form-submit:hover { background: var(--green-dark); }
+    .contact-details { padding-top: 16px; }
+    .contact-details .section-desc { margin-bottom: 36px; }
+    .cdetail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(46,102,73,0.1); }
+    .cdetail:last-child { border-bottom: none; }
+    .cdetail-icon { width: 48px; height: 48px; border-radius: 10px; background: #f0f7f3; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .cdetail-body strong { color: var(--green-dark); font-size: 0.95rem; display: block; margin-bottom: 4px; }
+    .cdetail-body span, .cdetail-body a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+    .cdetail-body a:hover { color: var(--green-mid); }
+
+    footer { background: #0e2218; color: rgba(255,255,255,0.5); text-align: center; padding: 36px 24px; font-size: 0.85rem; }
+    footer strong { color: var(--gold); }
+    .footer-links { margin-top: 14px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 1000; background: #25d366; color: white; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform .2s; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .about-grid, .owner-inner, .location-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .owner-inner { text-align: center; }
+      .owner-left { align-items: center; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .feat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.tall img, .gallery-item img { height: 200px !important; }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span id="lb-close" onclick="closeLB()">✕</span>
+  <img id="lb-img" src="" alt=""/>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Green Valley <span>Guest House · Mathura</span></div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#owner">Owner</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+916396630752" class="nav-cta">📞 Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">✨ Now Open in Mathura</div>
+  <h1 class="hero-title">Green <em>Valley</em><br>Guest House</h1>
+  <p class="hero-location">📍 Mathura, Uttar Pradesh</p>
+  <p class="hero-tagline">Marble-finish bathrooms, designer LED rooms, full CCTV, professional reception — real quality, real photos, honest prices.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Book Your Stay</a>
+    <a href="#gallery" class="btn-outline">View Real Photos</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section id="features">
+  <div class="features-grid">
+    <div class="feat-item"><div class="feat-icon">🪨</div><div class="feat-name">Marble Bathrooms</div><div class="feat-sub">Premium finish</div></div>
+    <div class="feat-item"><div class="feat-icon">❄️</div><div class="feat-name">Godrej AC</div><div class="feat-sub">Select rooms</div></div>
+    <div class="feat-item"><div class="feat-icon">🚗</div><div class="feat-name">Car Service</div><div class="feat-sub">Temple tours</div></div>
+    <div class="feat-item"><div class="feat-icon">📹</div><div class="feat-name">CCTV Security</div><div class="feat-sub">24/7 live</div></div>
+    <div class="feat-item"><div class="feat-icon">💡</div><div class="feat-name">LED Interiors</div><div class="feat-sub">Designer ceilings</div></div>
+    <div class="feat-item"><div class="feat-icon">🛎️</div><div class="feat-name">Reception</div><div class="feat-sub">Always staffed</div></div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <p class="section-label">See for Yourself</p>
+    <h2 class="section-title">Real <em>Photos</em> of Our Property</h2>
+    <p class="section-desc">No stock images — these are actual photos of your room, bathroom, and facilities. Click to zoom.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall" onclick="openLB('img3_reception.jpg')">
+      <img src="img3_reception.jpg" alt="Reception"/>
+      <div class="gallery-overlay"><span class="overlay-label">Our Reception</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img4_ac_room.jpg')">
+      <img src="img4_ac_room.jpg" alt="Deluxe AC Room"/>
+      <div class="gallery-overlay"><span class="overlay-label">Deluxe AC Room</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img5_room_bed.jpg')">
+      <img src="img5_room_bed.jpg" alt="Standard Room"/>
+      <div class="gallery-overlay"><span class="overlay-label">Standard Room</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img9_bathroom2.jpg')">
+      <img src="img9_bathroom2.jpg" alt="Marble Bathroom"/>
+      <div class="gallery-overlay"><span class="overlay-label">Marble Bathroom</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img1_bathroom.jpg')">
+      <img src="img1_bathroom.jpg" alt="Attached Bathroom"/>
+      <div class="gallery-overlay"><span class="overlay-label">Attached Bathroom</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img2_room_dresser.jpg')">
+      <img src="img2_room_dresser.jpg" alt="Room Interior"/>
+      <div class="gallery-overlay"><span class="overlay-label">Room Interior</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img8_standard_room.jpg')">
+      <img src="img8_standard_room.jpg" alt="Standard Room Night"/>
+      <div class="gallery-overlay"><span class="overlay-label">Standard Room</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img6_corridor.jpg')">
+      <img src="img6_corridor.jpg" alt="Corridor"/>
+      <div class="gallery-overlay"><span class="overlay-label">Lit Corridor</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLB('img7_cctv.jpg')">
+      <img src="img7_cctv.jpg" alt="CCTV Security"/>
+      <div class="gallery-overlay"><span class="overlay-label">CCTV Security</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-stat">100%</div>
+        <div class="about-card-label">Guest Satisfaction Goal</div>
+        <div class="about-card-quote">"We built Green Valley with marble bathrooms and designer LED ceilings because guests visiting Mathura deserve quality at an honest price."</div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Built with <em>Care & Quality</em></h2>
+        <p class="section-desc">As our real photos show, this isn't just another budget stay. We invested in premium marble tiles, warm LED strip ceilings, quality wooden furniture, and a staffed marble reception desk — all in the heart of Mathura.</p>
+        <div class="about-highlights">
+          <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text"><strong>Marble-Finish Bathrooms</strong><span>Premium gold & black veined marble tiles in every attached bathroom.</span></div></div>
+          <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text"><strong>Designer LED Ceilings</strong><span>False ceilings with warm LED strips and recessed spotlights throughout.</span></div></div>
+          <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text"><strong>Full CCTV Coverage</strong><span>Multi-camera surveillance monitored live at the reception.</span></div></div>
+          <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text"><strong>Granite Staircase</strong><span>Wide, well-lit corridors and granite stairs for easy movement between floors.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="container">
+    <div class="amenities-header">
+      <div>
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">All <em>Amenities</em> Included</h2>
+      </div>
+      <p class="section-desc">Everything needed for a comfortable, safe stay in Mathura.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card"><div class="amenity-icon">🪨</div><div class="amenity-name">Marble Bathrooms</div><div class="amenity-desc">Premium marble-tiled attached bathrooms with hot/cold water and health faucet in every room.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">❄️</div><div class="amenity-name">AC & Non-AC Rooms</div><div class="amenity-desc">Godrej split AC in select rooms. All rooms have ceiling fans and designer LED lighting.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">🚗</div><div class="amenity-name">Car for Travel</div><div class="amenity-desc">Private car for temple tours, Agra day trips, or railway/bus station pickups and drops.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">📹</div><div class="amenity-name">24/7 CCTV Security</div><div class="amenity-desc">Multi-camera CCTV system with live monitoring at our reception desk around the clock.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">💡</div><div class="amenity-name">Designer LED Lighting</div><div class="amenity-desc">Warm LED strip ceilings and recessed spotlights in every room and corridor.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">🛏️</div><div class="amenity-name">Quality Furniture</div><div class="amenity-desc">Wooden bed frame, wardrobe, dressing mirror, and bedside tables — all matching sets.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">🧹</div><div class="amenity-name">Daily Housekeeping</div><div class="amenity-desc">Rooms cleaned and fresh linen provided every day — maintained as shown in our photos.</div></div>
+      <div class="amenity-card"><div class="amenity-icon">🛎️</div><div class="amenity-name">Staffed Reception</div><div class="amenity-desc">Marble reception desk staffed throughout the day for check-ins, queries, and assistance.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="container">
+    <div class="rooms-header">
+      <p class="section-label">Accommodation</p>
+      <h2 class="section-title">Our <em>Rooms</em></h2>
+      <p class="section-desc">All rooms have attached marble bathrooms, wooden furniture, and designer LED ceilings — as shown in our photos.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-img"><img src="img8_standard_room.jpg" alt="Standard Room"/></div>
+        <div class="room-body">
+          <div class="room-type">Standard</div>
+          <div class="room-name">Standard Room</div>
+          <div class="room-desc">Clean room with warm LED ceiling, wooden bed, dressing area, and marble attached bathroom.</div>
+          <div class="room-perks"><span class="perk">Marble Bath</span><span class="perk">Ceiling Fan</span><span class="perk">LED Ceiling</span></div>
+          <div class="room-footer"><div class="room-price">₹600 <span>/ night</span></div><a href="#contact" class="btn-primary" style="padding:10px 20px;font-size:0.8rem;">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img"><img src="img4_ac_room.jpg" alt="Deluxe AC Room"/></div>
+        <div class="room-body">
+          <div class="room-type">Deluxe</div>
+          <div class="room-name">Deluxe AC Room</div>
+          <div class="room-desc">Spacious room with Godrej split AC, premium LED ceiling design, wardrobe, and marble bath.</div>
+          <div class="room-perks"><span class="perk">Godrej AC</span><span class="perk">Marble Bath</span><span class="perk">Wardrobe</span><span class="perk">LED Ceiling</span></div>
+          <div class="room-footer"><div class="room-price">₹1,200 <span>/ night</span></div><a href="#contact" class="btn-primary" style="padding:10px 20px;font-size:0.8rem;">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img"><img src="img5_room_bed.jpg" alt="Family Room"/></div>
+        <div class="room-body">
+          <div class="room-type">Family</div>
+          <div class="room-name">Family Room</div>
+          <div class="room-desc">Larger room with full furniture set including double bed, wardrobe, and dressing mirror.</div>
+          <div class="room-perks"><span class="perk">Marble Bath</span><span class="perk">Full Furniture</span><span class="perk">Dressing Mirror</span><span class="perk">Fan/AC</span></div>
+          <div class="room-footer"><div class="room-price">₹1,800 <span>/ night</span></div><a href="#contact" class="btn-primary" style="padding:10px 20px;font-size:0.8rem;">Book</a></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--muted);font-size:0.88rem;">💬 Prices are indicative. Please contact us to confirm rates and availability.</p>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section id="owner">
+  <div class="container">
+    <div class="owner-inner">
+      <div class="owner-left">
+        <div class="owner-photo"><img src="img3_reception.jpg" alt="Owner at Reception"/></div>
+        <div class="owner-name">[Aman Sikarwar]</div>
+        <div class="owner-role">Owner & Host · Green Valley</div>
+        <div class="owner-contacts">
+          <div class="contact-row"><span class="contact-icon">📞</span><span>Call: <a href="tel:+916396630752">+916396630752</a></span></div>
+          <div class="contact-row"><span class="contact-icon">💬</span><span>WhatsApp: <a href="https://wa.me/+916396630752" target="_blank">Chat Now</a></span></div>
+          <div class="contact-row"><span class="contact-icon">📧</span><span><a href="mailto:greenvalleymathura@gmail.com">greenvalleymathura@gmail.com</a></span></div>
+          <div class="contact-row"><span class="contact-icon">📍</span><span>Mathura, Uttar Pradesh</span></div>
+        </div>
+      </div>
+      <div class="owner-text">
+        <p class="section-label">Meet the Owner</p>
+        <h2 class="section-title">Your Host in<br><em>Mathura</em></h2>
+        <p>At Green Valley, I personally manage everything you see — the marble bathrooms, the designer rooms, the reception. I built this property because I believe guests visiting Mathura deserve a clean, modern, and secure place to stay at an honest price.</p>
+        <p>I'm available around the clock. Need a car for Vrindavan? A temple recommendation? Help with luggage? Just call me — your comfort is my reputation, and I take that seriously.</p>
+        <div class="owner-badges">
+          <span class="owner-badge">🏠 Owner-Managed</span>
+          <span class="owner-badge">🙏 Hospitality First</span>
+          <span class="owner-badge">⭐ Always Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="location-inner">
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Green+Valley+Guest+House+Mathura&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="location-info">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Location &<br><em>Directions</em></h2>
+        <p class="section-desc">Centrally located in Mathura, close to temples, ghats, and the railway station.</p>
+        <div class="loc-detail"><div class="loc-icon">📍</div><div class="loc-text"><strong>Address</strong><span>Green Valley Guest House, Mathura, UP – 281001</span></div></div>
+        <div class="loc-detail"><div class="loc-icon">🚉</div><div class="loc-text"><strong>Mathura Junction</strong><span>~5–10 min by auto or cab</span></div></div>
+        <div class="loc-detail"><div class="loc-icon">🛕</div><div class="loc-text"><strong>Krishna Janmabhoomi Temple</strong><span>Very close — walkable distance</span></div></div>
+        <div class="loc-detail"><div class="loc-icon">🏙️</div><div class="loc-text"><strong>Agra (Taj Mahal)</strong><span>~1 hour — car service available</span></div></div>
+        <a href="https://maps.app.goo.gl/GaM9VzYSBF9r8zmo7" target="_blank" class="map-cta-btn">🗺️ Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-form">
+        <h3>Book Your Stay</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Ramesh Kumar"/></div>
+          <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Check-In Date</label><input type="date"/></div>
+          <div class="form-group"><label>Check-Out Date</label><input type="date"/></div>
+        </div>
+        <div class="form-group"><label>Room Type</label><select><option>Standard Room (Fan)</option><option>Deluxe AC Room</option><option>Family Room</option></select></div>
+        <div class="form-group"><label>Special Requests</label><textarea placeholder="Car booking, extra beds, meal preferences, arrival time…"></textarea></div>
+        <button class="form-submit" onclick="alert('Thank you for your booking request! We will contact you on WhatsApp/Phone shortly to confirm. Jai Shri Krishna! 🙏')">Send Booking Request →</button>
+      </div>
+      <div class="contact-details">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">We're Here<br><em>For You</em></h2>
+        <p class="section-desc">Available 24/7 for bookings, queries, and travel arrangements.</p>
+        <div class="cdetail"><div class="cdetail-icon">📞</div><div class="cdetail-body"><strong>Call Us</strong><a href="tel:+916396630752">+916396630752</a></div></div>
+        <div class="cdetail"><div class="cdetail-icon">💬</div><div class="cdetail-body"><strong>WhatsApp</strong><a href="https://wa.me/+916396630752" target="_blank">Message us directly</a></div></div>
+        <div class="cdetail"><div class="cdetail-icon">📧</div><div class="cdetail-body"><strong>Email</strong><a href="mailto:greenvalleymathura@gmail.com">greenvalleymathura@gmail.com</a></div></div>
+        <div class="cdetail"><div class="cdetail-icon">🕐</div><div class="cdetail-body"><strong>Check-In / Check-Out</strong><span>Check-In: 12:00 PM &nbsp;|&nbsp; Check-Out: 11:00 AM</span></div></div>
+        <div class="cdetail"><div class="cdetail-icon">📍</div><div class="cdetail-body"><strong>Google Maps</strong><a href="https://maps.app.goo.gl/GaM9VzYSBF9r8zmo7" target="_blank">View on Google Maps →</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <strong>Green Valley Guest House</strong> · Mathura, Uttar Pradesh · Jai Shri Krishna 🙏. Radhey___Rdahey 🛐</div>
+  <div class="footer-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#owner">Owner</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/+916396630752" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script>
+  function openLB(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLB();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLB();
+  });
+</script>
+</body>
+</html>
